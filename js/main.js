@@ -14,15 +14,8 @@
 
     var currentIndex = 0;
 
-    function isMobileFeatures() {
-      return window.matchMedia('(max-width: 767px)').matches;
-    }
-
     function getItems() {
-      if (isMobileFeatures()) {
-        return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
-      }
-      return Array.prototype.slice.call(viewport.querySelectorAll('.features-slide'));
+      return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
     }
 
     function updateArrows() {
