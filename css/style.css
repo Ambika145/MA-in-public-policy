@@ -7918,3 +7918,193 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+/* =========================================================
+   Final polish: recognition hover (subtle) + Need to know more mobile
+   ========================================================= */
+.recognition-grid .rec-card,
+.recognition-grid .rec-card-small,
+.recognition-grid .rec-card-main,
+.recognition-grid--many .rec-card,
+.recognition-grid--many .rec-card-small,
+.recognition-grid--many .rec-card-main {
+  box-sizing: border-box !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recognition-grid .rec-card:hover,
+  .recognition-grid .rec-card:focus-within,
+  .recognition-grid .rec-card.is-active,
+  .recognition-grid--many .rec-card:hover,
+  .recognition-grid--many .rec-card:focus-within,
+  .recognition-grid--many .rec-card.is-active {
+    transform: scale(1.04) !important;
+    z-index: 8 !important;
+    border-color: #00acc1 !important;
+    box-shadow: 0 12px 28px rgba(26, 35, 126, 0.28) !important;
+  }
+
+  /* neighbours stay untouched */
+  .recognition-grid:has(.rec-card:hover) .rec-card:not(:hover),
+  .recognition-grid:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover),
+  .recognition-grid--many:has(.rec-card:hover) .rec-card:not(:hover),
+  .recognition-grid--many:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover) {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .recognition-grid .rec-card:hover,
+  .recognition-grid--many .rec-card:hover {
+    transform: none !important;
+  }
+
+  .know-more-section {
+    padding: 40px 0 44px !important;
+  }
+
+  .know-more-inner {
+    grid-template-columns: 1fr !important;
+    grid-template-areas: "title" "media" "content" !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  .know-more-title {
+    text-align: center !important;
+    font-size: clamp(1.7rem, 7vw, 2.1rem) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .know-more-media {
+    margin: 0 !important;
+  }
+
+  .know-more-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+  }
+
+  .know-more-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .know-more-lead,
+  .know-more-text {
+    margin: 0 !important;
+    max-width: none !important;
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .know-more-cta {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 52px;
+    margin-top: 8px !important;
+    padding: 16px 20px !important;
+    font-size: 1rem !important;
+    text-align: center !important;
+  }
+}
+
+/* Need to know more: desktop heading sits on the right, above the content */
+@media screen and (min-width: 992px) {
+  .know-more-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-areas: "media title" "media content" !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: start !important;
+    row-gap: 20px !important;
+  }
+  .know-more-title { align-self: end; text-align: left; }
+  .know-more-content { align-self: start; }
+  .know-more-media { align-self: center; }
+}
+
+/* Career Outcomes heading on one line */
+.career-pathways-title {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+@media screen and (max-width: 480px) {
+  .career-pathways-title { font-size: clamp(1.6rem, 8vw, 2.2rem) !important; }
+}
+
+/* Remove empty space above the Recognitions heading */
+.faculty-section { padding-bottom: 24px !important; margin-bottom: 0 !important; }
+.recognition-section { padding-top: 12px !important; min-height: 0 !important; }
+.recognition-title { margin-top: 0 !important; }
+
+/* Recognitions: 5 cards per screen on desktop, paged by dots */
+@media screen and (min-width: 992px) {
+  .recognition-grid,
+  .recognition-grid--many {
+    gap: 12px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    scroll-padding-inline: 0 !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    scroll-snap-type: x mandatory !important;
+  }
+  .recognition-grid::-webkit-scrollbar,
+  .recognition-grid--many::-webkit-scrollbar { display: none !important; }
+  .recognition-grid .rec-card,
+  .recognition-grid .rec-card-small,
+  .recognition-grid .rec-card-main,
+  .recognition-grid--many .rec-card,
+  .recognition-grid--many .rec-card-small,
+  .recognition-grid--many .rec-card-main {
+    flex: 0 0 calc((100% - 48px) / 5) !important;
+    width: calc((100% - 48px) / 5) !important;
+    min-width: calc((100% - 48px) / 5) !important;
+    max-width: calc((100% - 48px) / 5) !important;
+    height: 280px !important;
+    scroll-snap-align: start !important;
+  }
+  .recognition-dots {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 10px !important;
+  }
+}
+
+/* Full-bleed JPG recognition cards (QS 2026 subject rankings) */
+.recognition-grid .rec-card.rec-card--photo {
+  padding: 0 !important;
+  background: none !important;
+}
+.recognition-grid .rec-card.rec-card--photo img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  mix-blend-mode: normal !important;
+  border-radius: inherit;
+}
+
+/* Fix: recognition bg image spilled upward over the faculty names (overflow-y was visible) */
+.recognition-section {
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.faculty-section {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 48px !important;
+}

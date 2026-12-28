@@ -153,36 +153,54 @@
       });
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
+    function perPage() { return window.innerWidth >= 992 ? 5 : 1; }
+
+    function cardLeft(card) {
+      var pad = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+      return grid.scrollLeft + card.getBoundingClientRect().left - grid.getBoundingClientRect().left - pad;
     }
 
-    function getNearestIndex() {
+    function scrollToPage(page) {
+      var card = cards[page * perPage()];
+      if (!card) return;
+      grid.scrollTo({ left: cardLeft(card), behavior: 'smooth' });
+      updateDots(page);
+    }
+
+    function getNearestPage() {
       var left = grid.scrollLeft;
       var nearest = 0;
       var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
-      });
+      var pp = perPage();
+      for (var i = 0; i < cards.length; i += pp) {
+        var dist = Math.abs(cardLeft(cards[i]) - left);
+        if (dist < minDist) { minDist = dist; nearest = i / pp; }
+      }
       return nearest;
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (card, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      var pages = Math.ceil(cards.length / perPage());
+      for (var i = 0; i < pages; i++) {
+        (function (page) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'recognition-dot' + (page === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'Go to recognitions slide ' + (page + 1));
+          dot.addEventListener('click', function () { scrollToPage(page); });
+          dotsContainer.appendChild(dot);
+        })(i);
+      }
+    }
 
+    buildDots();
+    var lastPP = perPage();
+    window.addEventListener('resize', function () {
+      if (perPage() !== lastPP) { lastPP = perPage(); buildDots(); grid.scrollLeft = 0; }
+    });
+
+    cards.forEach(function (card, i) {
       card.setAttribute('tabindex', '0');
       card.addEventListener('mouseenter', function () {
         hoverLocked = true;
@@ -204,7 +222,7 @@
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(function () { updateDots(getNearestPage()); }, 60);
     }, { passive: true });
   }
 
